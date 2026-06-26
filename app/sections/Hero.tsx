@@ -70,7 +70,7 @@ export default function Hero() {
         style={{ y: creativeY, willChange: 'transform' }}
         className="absolute inset-0 z-30 flex items-center justify-center pointer-events-none select-none"
       >
-        <h1
+        <div
           className="font-display text-[24vw] md:text-[22vw] font-bold leading-none tracking-tight text-champagne/80"
           style={{
             fontFamily: "var(--font-oswald)",
@@ -80,7 +80,7 @@ export default function Hero() {
           }}
         >
           CREATIVE
-        </h1>
+        </div>
       </motion.div>
 
       <motion.div
@@ -132,9 +132,9 @@ export default function Hero() {
 
           <div className="flex flex-col">
 
-            <h2 className="text-[13px] tracking-[0.18em] uppercase text-kimono font-body font-medium">
+            <h1 className="text-[13px] tracking-[0.18em] uppercase text-kimono font-body font-medium">
               PRATHAMESH TIKONE
-            </h2>
+            </h1>
 
             <a
               href="https://drive.google.com/file/d/1PL-VVRYEoAOwCbs8u5zJVvG59V582iAc/view?usp=drivesdk"
