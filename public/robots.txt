@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://my-portfolio-psi-six-36.vercel.app/sitemap.xml
+Sitemap: https://prathameshtikone.me/sitemap.xml

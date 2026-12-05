@@ -55,10 +55,10 @@ export const metadata: Metadata = {
     'SentinelX',
     'ScreamNet',
   ],
-  authors: [{ name: 'Prathamesh Tikone', url: 'https://my-portfolio-psi-six-36.vercel.app' }],
+  authors: [{ name: 'Prathamesh Tikone', url: 'https://prathameshtikone.me' }],
   creator: 'Prathamesh Tikone',
   publisher: 'Prathamesh Tikone',
-  metadataBase: new URL('https://my-portfolio-psi-six-36.vercel.app'),
+  metadataBase: new URL('https://prathameshtikone.me'),
   alternates: {
     canonical: '/',
   },
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
     title: 'Prathamesh Tikone — Automation, Robotics & Embedded Systems Engineer',
     description:
       'Official portfolio of Prathamesh Tikone — Embedded & IoT systems, Industrial Automation, Robotics, and Full-Stack Engineering. Ranked 28th at India Automation Games 2026.',
-    url: 'https://my-portfolio-psi-six-36.vercel.app',
+    url: 'https://prathameshtikone.me',
     siteName: 'Prathamesh Tikone',
     images: [
       {
@@ -118,19 +118,19 @@ export default function RootLayout({
               '@graph': [
                 {
                   '@type': 'WebSite',
-                  '@id': 'https://my-portfolio-psi-six-36.vercel.app/#website',
-                  url: 'https://my-portfolio-psi-six-36.vercel.app',
+                  '@id': 'https://prathameshtikone.me/#website',
+                  url: 'https://prathameshtikone.me',
                   name: 'Prathamesh Tikone',
                   description: 'Official portfolio of Prathamesh Tikone — Automation, Robotics & Embedded Systems Engineer.',
-                  publisher: { '@id': 'https://my-portfolio-psi-six-36.vercel.app/#person' },
+                  publisher: { '@id': 'https://prathameshtikone.me/#person' },
                 },
                 {
                   '@type': 'Person',
-                  '@id': 'https://my-portfolio-psi-six-36.vercel.app/#person',
+                  '@id': 'https://prathameshtikone.me/#person',
                   name: 'Prathamesh Tikone',
                   alternateName: ['Prathamesh', 'praxxz'],
-                  url: 'https://my-portfolio-psi-six-36.vercel.app',
-                  image: 'https://my-portfolio-psi-six-36.vercel.app/images/photo.jpg',
+                  url: 'https://prathameshtikone.me',
+                  image: 'https://prathameshtikone.me/images/photo.jpg',
                   jobTitle: 'Industrial Automation, Robotics & Embedded Systems Engineer',
                   affiliation: {
                     '@type': 'CollegeOrUniversity',

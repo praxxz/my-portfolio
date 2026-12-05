@@ -133,7 +133,7 @@ A Computer Engineering student passionate about:
 Feel free to connect and collaborate 🚀
 
 * GitHub: `@praxxz`
-* Portfolio: `https://my-portfolio-psi-six-36.vercel.app/`
+* Portfolio: `https://prathameshtikone.me/`
 
 ---
 
