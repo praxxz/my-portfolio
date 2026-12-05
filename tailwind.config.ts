@@ -9,35 +9,18 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        void: '#0A0A0A',
-        charcoal: '#0D0C0B',
-        champagne: '#C9A96E',
-        kimono: '#FAFAFA',
-        lime: '#D4F87A',
-        warmgray: '#888580',
-        cream: '#F5E8D3',
+        obsidian: '#000000',
+        surface: '#0A0A0A',
+        bone: '#F3EFE7',
+        tabactive: '#EBE5DA',
+        ash: '#9CA3AF',
+        dim: '#71717A',
+        terra: '#E07A3D',
       },
       fontFamily: {
-        display: ['var(--font-oswald)', 'Bebas Neue', 'sans-serif'],
-        body: ['var(--font-inter)', 'DM Sans', 'sans-serif'],
-        serif: ['var(--font-cormorant)', 'Playfair Display', 'serif'],
-        mono: ['var(--font-jetbrains)', 'Fira Code', 'monospace'],
-      },
-      letterSpacing: {
-        'widest': '0.18em',
-        'ultra': '0.25em',
-      },
-      backdropBlur: {
-        'glass': '20px',
-      },
-      animation: {
-        'marquee': 'marquee 30s linear infinite',
-      },
-      keyframes: {
-        marquee: {
-          '0%': { transform: 'translateX(0%)' },
-          '100%': { transform: 'translateX(-50%)' },
-        },
+        serif: ['var(--font-cormorant)', 'Georgia', 'serif'],
+        body: ['var(--font-inter)', 'sans-serif'],
+        mono: ['var(--font-jetbrains)', 'monospace'],
       },
     },
   },

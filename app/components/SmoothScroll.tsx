@@ -17,10 +17,6 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
 
     lenisRef.current = lenis
 
-    lenis.on('scroll', () => {
-      window.dispatchEvent(new Event('scroll', { bubbles: false }))
-    })
-
     function raf(time: number) {
       lenis.raf(time)
       rafRef.current = requestAnimationFrame(raf)

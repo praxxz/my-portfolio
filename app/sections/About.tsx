@@ -1,135 +1,151 @@
 'use client'
 
-import { motion, useInView } from 'framer-motion'
-import { useRef } from 'react'
-import { Terminal, Globe, Smartphone, Wrench } from 'lucide-react'
+import { useState } from 'react'
+import { motion } from 'framer-motion'
+import DotMatrix from '../components/DotMatrix'
 
-const skills = [
-  {
-    category: "Languages",
-    items: ["C", "C++", "Python"],
-    icon: Terminal,
-  },
-  {
-    category: "Web Dev",
-    items: ["HTML", "CSS", "JavaScript", "MERN Stack"],
-    icon: Globe,
-  },
-  {
-    category: "App Dev",
-    items: ["Flutter"],
-    icon: Smartphone,
-  },
-  {
-    category: "Tools",
-    items: ["VS Code", "GitHub", "ChatGPT", "Google AI Studio", "Loveable"],
-    icon: Wrench,
-  },
-]
+type Mode = 'automate' | 'embed' | 'build'
 
-function SkillNode({ skill, index }: { skill: typeof skills[0]; index: number }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const isInView = useInView(ref, { once: true, margin: "-80px" })
-  const Icon = skill.icon
-
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 40 }}
-      animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ 
-        duration: 0.6, 
-        ease: [0.16, 1, 0.3, 1], 
-        delay: index * 0.2 
-      }}
-      className="relative flex items-start gap-6 group"
-    >
-      <div className="relative flex flex-col items-center">
-        <div className="w-3 h-3 rounded-full bg-lime shadow-[0_0_12px_rgba(212,248,122,0.4)] z-10" />
-        {index < skills.length - 1 && (
-          <div className="w-px h-24 bg-white/10 mt-2" />
-        )}
-      </div>
-
-      <div className="pb-8">
-        <div className="flex items-center gap-3 mb-2">
-          <Icon 
-            className="w-4 h-4 text-warmgray group-hover:text-lime transition-colors duration-300" 
-            strokeWidth={1.5} 
-          />
-          <h4 className="text-[13px] tracking-[0.15em] uppercase text-kimono font-body font-medium">
-            {skill.category}
-          </h4>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {skill.items.map((item) => (
-            <span 
-              key={item}
-              className="text-[12px] text-warmgray font-mono px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.08] group-hover:border-lime/20 transition-all duration-300"
-            >
-              {item}
-            </span>
-          ))}
-        </div>
-      </div>
-    </motion.div>
-  )
+const modes: Record<
+  Mode,
+  {
+    index: string
+    label: string
+    canvasTag: string
+    headline: string
+    copy: string
+  }
+> = {
+  automate: {
+    index: '01 / 03',
+    label: 'Automate',
+    canvasTag: 'CONTROL',
+    headline: 'Give machines deterministic logic.',
+    copy: 'Exposure to PLC, Hydraulics, LabVIEW, and Control Systems — tested under competition pressure at India Automation Games 2026 (Rank 28th).',
+  },
+  embed: {
+    index: '02 / 03',
+    label: 'Embed',
+    canvasTag: 'TELEMETRY',
+    headline: 'Sense, process, and actuate in real time.',
+    copy: 'Architecting ESP32 and Arduino UNO nodes with I2S MEMS audio, UART NEO-6M GPS, IR flame sensors, DC/servo control, and LoRa/Wi-Fi telemetry.',
+  },
+  build: {
+    index: '03 / 03',
+    label: 'Build',
+    canvasTag: 'SOFTWARE',
+    headline: 'Ship full-stack interfaces when needed.',
+    copy: 'Backed by hands-on internship experience building MERN-stack web apps (React.js, Next.js), REST APIs, and cross-platform Flutter apps.',
+  },
 }
 
 export default function About() {
-  const headingRef = useRef<HTMLDivElement>(null)
-  const isHeadingInView = useInView(headingRef, { once: true, margin: "-100px" })
+  const [mode, setMode] = useState<Mode>('automate')
+  const current = modes[mode]
+
+  const scrollToWork = () => {
+    const el = document.getElementById('work')
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
 
   return (
-    <section id="about" className="relative bg-void py-24 md:py-32 px-6 md:px-12 lg:px-20">
-      <div ref={headingRef} className="flex items-center gap-6 mb-20 md:mb-28">
-        <div className="flex-1 hairline" />
-        <motion.h2
-          initial={{ opacity: 0, clipPath: "inset(0 100% 0 0)" }}
-          animate={isHeadingInView ? { opacity: 1, clipPath: "inset(0 0% 0 0)" } : {}}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="text-[48px] md:text-[72px] lg:text-[88px] font-display font-bold tracking-[0.02em] text-kimono whitespace-nowrap"
-          style={{ fontFamily: "var(--font-oswald)" }}
-        >
-          ABOUT ME
-        </motion.h2>
-        <div className="flex-1 hairline" />
-      </div>
-
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
-        <div className="space-y-8">
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="font-serif text-[18px] md:text-[20px] text-kimono/90 leading-[1.7] font-light"
-          >
-            I&apos;m Prathamesh — a second-year Computer Engineering student at VPM&apos;s College of Engineering, Thane. I build web apps, mobile apps, and AI-powered products that solve{" "}
-            <span className="text-lime lime-glow">real problems</span>.
-          </motion.p>
-
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
-            className="font-serif text-[18px] md:text-[20px] text-kimono/70 leading-[1.7] font-light"
-          >
-            Currently exploring MERN Stack, Flutter, and AI integrations — while tutoring{" "}
-            <span className="text-lime lime-glow">10+ students</span>{" "}
-            in Science, Math, and Computer Science on the side.
-          </motion.p>
+    <section id="about" className="bg-obsidian py-20 md:py-28 px-6 sm:px-10 lg:px-16 border-b border-white/[0.1]">
+      <div className="max-w-7xl mx-auto">
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/[0.1] mb-14">
+          <div className="flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.16em] text-ash">
+            <span className="w-2 h-2 bg-terra inline-block" />
+            <span>01 / THE ENGINEER BEHIND THE WORK</span>
+          </div>
+          <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-dim">
+            AUTOMATION &amp; EMBEDDED &middot; FULL-STACK
+          </span>
         </div>
 
-        <div className="lg:pl-8">
-          <div className="relative">
-            <div className="absolute left-[5px] top-1.5 bottom-0 w-px bg-white/10" />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div className="lg:col-span-5 space-y-6">
+            <div className="border border-white/[0.1] bg-surface p-5">
+              <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.16em] text-dim mb-3">
+                <span>{current.index}</span>
+                <span className="text-terra">{current.canvasTag}</span>
+              </div>
+              <DotMatrix mode={mode} />
+            </div>
 
-            <div className="space-y-2">
-              {skills.map((skill, index) => (
-                <SkillNode key={skill.category} skill={skill} index={index} />
-              ))}
+            <div className="grid grid-cols-3 gap-2" role="tablist" aria-label="Engineering focus areas">
+              {(['automate', 'embed', 'build'] as Mode[]).map((key) => {
+                const active = mode === key
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setMode(key)}
+                    className={`py-2.5 px-3 text-[12px] font-mono uppercase tracking-wider border transition-colors ${
+                      active
+                        ? 'bg-tabactive text-obsidian border-tabactive font-semibold'
+                        : 'bg-surface text-ash border-white/[0.1] hover:text-bone hover:border-white/25'
+                    }`}
+                  >
+                    {modes[key].label} &#8599;
+                  </button>
+                )
+              })}
+            </div>
+
+            <motion.div
+              key={mode}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3 }}
+              className="pt-2"
+            >
+              <h3 className="font-serif text-2xl text-bone mb-2">
+                {current.headline}
+              </h3>
+              <p className="text-[14px] text-ash leading-relaxed">
+                {current.copy}
+              </p>
+            </motion.div>
+          </div>
+
+          <div className="lg:col-span-7 space-y-6">
+            <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl leading-[1.06] tracking-[-0.02em] text-bone font-normal">
+              Hardware is the foundation.{' '}
+              <span className="italic font-light text-bone/90">
+                Real-world reliability is the point.
+              </span>
+            </h2>
+
+            <p className="text-[16px] text-ash leading-[1.75]">
+              I&apos;m a third-year Computer Engineering student with an{' '}
+              <strong className="text-bone font-medium">
+                Automation &amp; Robotics Minor
+              </strong>{' '}
+              at VPM&apos;s College of Engineering, Thane. My focus has shifted decisively toward{' '}
+              <strong className="text-bone font-medium">
+                industrial automation, embedded systems, and safety robotics
+              </strong>{' '}
+              — building hardware that solves tangible problems in mining, fire safety, and emergency response.
+            </p>
+
+            <p className="text-[16px] text-ash leading-[1.75]">
+              Alongside hardware engineering, I bring practical software delivery from my{' '}
+              <strong className="text-bone font-medium">
+                Junior Developer Internship at Skaizon Solutions
+              </strong>{' '}
+              (MERN &amp; Flutter) and mentor{' '}
+              <strong className="text-bone font-medium">50+ students</strong> in Science, Maths, and CS.
+            </p>
+
+            <div className="pt-2">
+              <button
+                type="button"
+                onClick={scrollToWork}
+                className="text-[13px] font-body text-bone underline underline-offset-4 decoration-white/30 hover:decoration-terra hover:text-terra transition-colors"
+              >
+                Inspect my hardware systems &#8599;
+              </button>
             </div>
           </div>
         </div>

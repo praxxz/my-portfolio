@@ -16,8 +16,9 @@ export default function CustomCursor() {
   const cursorYSpring = useSpring(cursorY, springConfig)
 
   useEffect(() => {
-    setIsMobile(window.innerWidth < 1024 || 'ontouchstart' in window)
-    if (window.innerWidth < 1024 || 'ontouchstart' in window) return
+    const mobile = window.innerWidth < 1024 || 'ontouchstart' in window
+    setIsMobile(mobile)
+    if (mobile) return
 
     document.body.style.cursor = 'none'
 
@@ -77,12 +78,12 @@ export default function CustomCursor() {
     >
       <motion.div
         animate={{
-          width: isHovering ? 40 : 8,
-          height: isHovering ? 40 : 8,
-          backgroundColor: isHovering ? 'transparent' : '#C9A96E',
-          border: isHovering ? '1px solid #D4F87A' : '1px solid transparent',
+          width: isHovering ? 38 : 8,
+          height: isHovering ? 38 : 8,
+          backgroundColor: isHovering ? 'transparent' : '#F59E0B',
+          border: isHovering ? '1.5px solid #FBBF24' : '1px solid transparent',
         }}
-        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
         className="rounded-full -translate-x-1/2 -translate-y-1/2"
       />
     </motion.div>

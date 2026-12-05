@@ -1,136 +1,110 @@
 'use client'
 
-import { motion, useInView } from 'framer-motion'
-import { useRef } from 'react'
-import { CheckCircle2, Briefcase, Award } from 'lucide-react'
-
-const certifications = [
+const milestones = [
   {
-    title: "Deloitte – Technology Job Simulation",
-    org: "Forage",
-    description: "Problem-solving, data analysis, and real-world tech workflows.",
+    year: '2022 – 2024',
+    title: 'Foundations in Thane',
+    subtitle: 'Carmel High School (S.S.C. 84%) & Gurukul Vidyapeeth Jr. College (H.S.C. PCM with CS, 74.67%)',
+    detail: 'Built strong fundamentals in Physics, Mathematics, and Computer Science before entering engineering.',
   },
   {
-    title: "Web Development – MERN Stack",
-    org: "VPM's College of Engineering",
-    description: "Full-stack web development with MongoDB, Express, React, and Node.js.",
+    year: 'OCT 2024 – PRESENT',
+    title: 'Private Tutor (Freelance)',
+    subtitle: 'Thane, Maharashtra • 50+ Students Mentored',
+    detail: 'Mentoring students in Science, Mathematics, and Computer Science through structured visual notes and 1-on-1 sessions.',
   },
   {
-    title: "Android App Development",
-    org: "VPM's College of Engineering",
-    description: "Native Android development with Java and modern mobile architecture.",
+    year: '2024 – PRESENT',
+    title: 'B.E. Computer Engineering (A&R Minor)',
+    subtitle: "VPM's College of Engineering, Thane (Mumbai Univ.) • Pursuing 3rd Year",
+    detail: 'Specializing in Automation & Robotics alongside MERN Stack and Android App Development certifications.',
+  },
+  {
+    year: '2026',
+    title: 'India Automation Games — Rank 28th',
+    subtitle: 'ISA Maharashtra Section • 3-Member Team',
+    detail: 'Competed across PLC, Hydraulics, Robotics, LabVIEW, and Control System Design challenges. Also won 1st Prize for Fire Ends Here and Consolation Prize for SentinelX.',
+  },
+  {
+    year: 'JUNE 2026',
+    title: 'Junior Developer Intern',
+    subtitle: 'Skaizon Solutions Pvt. Ltd. (Hybrid)',
+    detail: 'Built MERN-stack web apps (React.js, Next.js), integrated REST APIs, and contributed to a cross-platform Flutter app, delivering modules on time.',
+  },
+  {
+    year: 'NEXT',
+    title: 'Industrial Automation, Robotics & Embedded Systems',
+    subtitle: 'Engineering scalable PLC, IoT telemetry, and autonomous control systems',
+    detail: 'Focused on industrial automation, embedded hardware architecture, and real-world safety & predictive-maintenance systems.',
+    highlight: true,
   },
 ]
 
-function CertCard({ cert, index }: { cert: typeof certifications[0]; index: number }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const isInView = useInView(ref, { once: true, margin: "-60px" })
-
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, x: -20 }}
-      animate={isInView ? { opacity: 1, x: 0 } : {}}
-      transition={{ 
-        duration: 0.5, 
-        ease: [0.16, 1, 0.3, 1], 
-        delay: index * 0.12 
-      }}
-      className="group relative p-5 md:p-6 rounded-xl border border-white/[0.10] bg-white/[0.02] hover:border-lime/30 transition-all duration-300"
-    >
-      <div className="absolute left-0 top-4 bottom-4 w-[2px] bg-lime scale-y-0 group-hover:scale-y-100 transition-transform duration-300 origin-top rounded-full" />
-
-      <div className="flex items-start gap-3">
-        <CheckCircle2 className="w-4 h-4 text-lime mt-0.5 flex-shrink-0" strokeWidth={2} />
-        <div>
-          <h4 className="text-[14px] font-body font-semibold text-kimono mb-1">
-            {cert.title}
-          </h4>
-          <p className="text-[12px] text-warmgray/70 font-mono mb-1">
-            {cert.org}
-          </p>
-          <p className="text-[13px] text-warmgray leading-relaxed">
-            {cert.description}
-          </p>
-        </div>
-      </div>
-    </motion.div>
-  )
-}
-
 export default function Experience() {
-  const headingRef = useRef<HTMLDivElement>(null)
-  const isHeadingInView = useInView(headingRef, { once: true, margin: "-100px" })
-
   return (
-    <section id="experience" className="relative bg-void py-24 md:py-32 px-6 md:px-12 lg:px-20">
+    <section id="journey" className="bg-obsidian py-20 md:py-28 px-6 sm:px-10 lg:px-16 border-b border-white/[0.1]">
       <div className="max-w-7xl mx-auto">
-        <div ref={headingRef} className="flex items-center gap-6 mb-16 md:mb-24">
-          <div className="flex-1 hairline" />
-          <motion.h2
-            initial={{ opacity: 0, clipPath: "inset(0 100% 0 0)" }}
-            animate={isHeadingInView ? { opacity: 1, clipPath: "inset(0 0% 0 0)" } : {}}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="text-[48px] md:text-[72px] lg:text-[88px] font-display font-bold tracking-[0.02em] text-kimono whitespace-nowrap"
-            style={{ fontFamily: "var(--font-oswald)" }}
-          >
-            EXPERIENCE
-          </motion.h2>
-          <div className="flex-1 hairline" />
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/[0.1] mb-14">
+          <div className="flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.16em] text-ash">
+            <span className="w-2 h-2 bg-terra inline-block" />
+            <span>04 / JOURNEY &amp; CREDENTIALS</span>
+          </div>
+          <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-dim">
+            EDUCATION &middot; EXPERIENCE &middot; MILESTONES
+          </span>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
-          <div>
-            <div className="flex items-center gap-3 mb-8">
-              <Briefcase className="w-5 h-5 text-lime" strokeWidth={1.5} />
-              <h3 className="text-[13px] tracking-[0.18em] uppercase text-kimono font-body font-medium">
-                EXPERIENCE
-              </h3>
-            </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
+            <h2 className="font-serif text-4xl sm:text-5xl leading-[1.06] tracking-[-0.02em] text-bone font-normal">
+              Started with code.{' '}
+              <span className="italic font-light block">Moved toward machines.</span>
+            </h2>
+            <p className="text-[15px] text-ash leading-relaxed">
+              Every step — from tutoring 50+ students and shipping production web/Flutter apps to building fire-fighting robots and mining IoT nodes — shapes how I engineer systems.
+            </p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="glass-panel rounded-2xl p-6 md:p-8"
-            >
-              <h4 className="text-[18px] font-body font-bold text-kimono mb-1">
-                Private Tutor (Freelance)
-              </h4>
-              <p className="text-[13px] text-warmgray font-mono mb-6">
-                Thane, Maharashtra | Oct 2024 – Present
+            <div className="border-t border-white/[0.1] pt-5 space-y-2">
+              <span className="block text-[10px] font-mono uppercase tracking-[0.16em] text-dim">
+                CERTIFICATIONS
+              </span>
+              <p className="text-[13px] font-mono text-bone">
+                Web Development (MERN Stack) &mdash; VPM&apos;s COE
               </p>
-
-              <ul className="space-y-3">
-                {[
-                  "Mentored 50+ students in Science, Mathematics & Computer Science",
-                  "Designed presentations, visual notes, and structured study materials",
-                  "Delivered personalized 1-on-1 learning sessions",
-                  "Used AI-powered tools to improve student engagement and outcomes",
-                ].map((item, i) => (
-                  <li key={i} className="flex items-start gap-3 text-[14px] text-warmgray leading-relaxed">
-                    <span className="w-1 h-1 rounded-full bg-lime mt-2 flex-shrink-0" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
+              <p className="text-[13px] font-mono text-bone">
+                Android App Development &mdash; VPM&apos;s COE
+              </p>
+            </div>
           </div>
 
-          <div>
-            <div className="flex items-center gap-3 mb-8">
-              <Award className="w-5 h-5 text-lime" strokeWidth={1.5} />
-              <h3 className="text-[13px] tracking-[0.18em] uppercase text-kimono font-body font-medium">
-                CERTIFICATIONS
-              </h3>
-            </div>
-
-            <div className="space-y-4">
-              {certifications.map((cert, index) => (
-                <CertCard key={cert.title} cert={cert} index={index} />
-              ))}
-            </div>
+          <div className="lg:col-span-7 relative pl-7 border-l border-white/[0.12] space-y-10">
+            {milestones.map((m) => (
+              <div key={m.year + m.title} className="relative">
+                <span
+                  className={`absolute -left-[32px] top-1.5 w-2.5 h-2.5 rounded-full border ${
+                    m.highlight
+                      ? 'bg-terra border-terra'
+                      : 'bg-obsidian border-white/40'
+                  }`}
+                />
+                <span
+                  className={`block text-[10px] font-mono uppercase tracking-[0.16em] mb-1 ${
+                    m.highlight ? 'text-terra' : 'text-dim'
+                  }`}
+                >
+                  {m.year}
+                </span>
+                <h3 className="font-serif text-2xl sm:text-3xl text-bone">
+                  {m.title}
+                </h3>
+                <p className="text-[12px] font-mono text-ash mt-1 mb-2">
+                  {m.subtitle}
+                </p>
+                <p className="text-[14px] text-dim leading-relaxed">
+                  {m.detail}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </div>

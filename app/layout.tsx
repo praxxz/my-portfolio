@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { Inter, Oswald, Cormorant_Garamond, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import SmoothScroll from './components/SmoothScroll'
-import CustomCursor from './components/CustomCursor'
+import { MotionProvider } from './components/MotionContext'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -19,6 +19,7 @@ const oswald = Oswald({
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
   weight: ['300', '400', '500', '600', '700'],
+  style: ['normal', 'italic'],
   variable: '--font-cormorant',
   display: 'swap',
 })
@@ -30,46 +31,60 @@ const jetbrains = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Prathamesh Tikone — Developer & Builder',
-  description: 'Full-Stack Web & App Developer, AI-based product builder from Thane, Maharashtra. View my portfolio, projects, and download my resume.',
+  title: 'Prathamesh Tikone — Automation, Robotics & Embedded Systems Engineer',
+  description:
+    'Official portfolio of Prathamesh Tikone (praxxz) — Computer Engineering (Automation & Robotics Minor) at VPM\'s COE, Thane. Builder of Fire Ends Here, SentinelX, ScreamNet & Rank 28 at India Automation Games 2026.',
   keywords: [
+    'Prathamesh',
     'Prathamesh Tikone',
-    'Prathamesh Tikone Resume',
     'Prathamesh Tikone Portfolio',
-    'Full Stack Developer',
-    'MERN Stack',
-    'Flutter Developer',
-    'AI Developer',
-    'Thane',
-    'Software Engineer'
+    'Prathamesh Tikone Resume',
+    'Prathamesh Tikone Thane',
+    'Prathamesh Tikone VPM',
+    'praxxz',
+    'Industrial Automation',
+    'Robotics',
+    'Embedded Systems',
+    'IoT',
+    'ESP32',
+    'Arduino',
+    'PLC',
+    'LabVIEW',
+    'India Automation Games 2026',
+    'Fire Ends Here',
+    'SentinelX',
+    'ScreamNet',
   ],
-  authors: [{ name: 'Prathamesh Tikone' }],
+  authors: [{ name: 'Prathamesh Tikone', url: 'https://my-portfolio-psi-six-36.vercel.app' }],
   creator: 'Prathamesh Tikone',
+  publisher: 'Prathamesh Tikone',
   metadataBase: new URL('https://my-portfolio-psi-six-36.vercel.app'),
   alternates: {
     canonical: '/',
   },
   openGraph: {
-    title: 'Prathamesh Tikone — Developer & Builder',
-    description: 'Full-Stack Web & App Developer, AI-based product builder from Thane, Maharashtra.',
+    title: 'Prathamesh Tikone — Automation, Robotics & Embedded Systems Engineer',
+    description:
+      'Official portfolio of Prathamesh Tikone — Embedded & IoT systems, Industrial Automation, Robotics, and Full-Stack Engineering. Ranked 28th at India Automation Games 2026.',
     url: 'https://my-portfolio-psi-six-36.vercel.app',
-    siteName: 'Prathamesh Tikone Portfolio',
+    siteName: 'Prathamesh Tikone',
     images: [
       {
-        url: '/images/photo.png',
-        width: 1200,
-        height: 630,
-        alt: 'Prathamesh Tikone — Developer & Builder',
+        url: '/images/photo.jpg',
+        width: 1024,
+        height: 1024,
+        alt: 'Prathamesh Tikone — Automation, Robotics & Embedded Systems Engineer',
       },
     ],
-    locale: 'en_US',
-    type: 'website',
+    locale: 'en_IN',
+    type: 'profile',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Prathamesh Tikone — Developer & Builder',
-    description: 'Full-Stack Web & App Developer, AI-based product builder from Thane, Maharashtra.',
-    images: ['/images/photo.png'],
+    title: 'Prathamesh Tikone — Automation, Robotics & Embedded Systems Engineer',
+    description:
+      'Official portfolio of Prathamesh Tikone — Embedded & IoT systems, Industrial Automation & Robotics. Ranked 28th at India Automation Games 2026.',
+    images: ['/images/photo.jpg'],
   },
   robots: {
     index: true,
@@ -90,50 +105,79 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${oswald.variable} ${cormorant.variable} ${jetbrains.variable}`}>
+    <html
+      lang="en"
+      className={`${inter.variable} ${oswald.variable} ${cormorant.variable} ${jetbrains.variable}`}
+    >
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Person",
-              "name": "Prathamesh Tikone",
-              "url": "https://my-portfolio-psi-six-36.vercel.app",
-              "jobTitle": "Full-Stack Web & App Developer",
-              "address": {
-                "@type": "PostalAddress",
-                "addressLocality": "Thane",
-                "addressRegion": "Maharashtra",
-                "addressCountry": "India"
-              },
-              "sameAs": [
-                "https://github.com/praxxz",
-                "https://linkedin.com/in/prathamesh-tikone"
+              '@context': 'https://schema.org',
+              '@graph': [
+                {
+                  '@type': 'WebSite',
+                  '@id': 'https://my-portfolio-psi-six-36.vercel.app/#website',
+                  url: 'https://my-portfolio-psi-six-36.vercel.app',
+                  name: 'Prathamesh Tikone',
+                  description: 'Official portfolio of Prathamesh Tikone — Automation, Robotics & Embedded Systems Engineer.',
+                  publisher: { '@id': 'https://my-portfolio-psi-six-36.vercel.app/#person' },
+                },
+                {
+                  '@type': 'Person',
+                  '@id': 'https://my-portfolio-psi-six-36.vercel.app/#person',
+                  name: 'Prathamesh Tikone',
+                  alternateName: ['Prathamesh', 'praxxz'],
+                  url: 'https://my-portfolio-psi-six-36.vercel.app',
+                  image: 'https://my-portfolio-psi-six-36.vercel.app/images/photo.jpg',
+                  jobTitle: 'Industrial Automation, Robotics & Embedded Systems Engineer',
+                  affiliation: {
+                    '@type': 'CollegeOrUniversity',
+                    name: "VPM's College of Engineering, Thane",
+                  },
+                  address: {
+                    '@type': 'PostalAddress',
+                    addressLocality: 'Thane',
+                    addressRegion: 'Maharashtra',
+                    addressCountry: 'India',
+                  },
+                  award: [
+                    'Rank 28th at India Automation Games 2026 (ISA Maharashtra Section)',
+                    '1st Prize (College Level) — Fire Ends Here Arduino Fire Extinguisher Vehicle',
+                  ],
+                  sameAs: [
+                    'https://github.com/praxxz',
+                    'https://linkedin.com/in/prathamesh-tikone',
+                  ],
+                  knowsAbout: [
+                    'Industrial Automation',
+                    'Robotics',
+                    'Embedded Systems',
+                    'IoT',
+                    'PLC',
+                    'Hydraulics',
+                    'LabVIEW',
+                    'ESP32',
+                    'Arduino',
+                    'MERN Stack',
+                    'Flutter',
+                  ],
+                  subjectOf: {
+                    '@type': 'CreativeWork',
+                    name: 'Prathamesh Tikone Resume',
+                    url: 'https://drive.google.com/file/d/1VQJ1DT0yz7UszkFN-cAU2X5sw_K3eFlJ/view?usp=drive_link',
+                  },
+                },
               ],
-              "knowsAbout": [
-                "Web Development",
-                "MERN Stack",
-                "React",
-                "Next.js",
-                "Flutter",
-                "Android Development",
-                "AI Product Development"
-              ],
-              "subjectOf": {
-                "@type": "CreativeWork",
-                "name": "Prathamesh Tikone Resume",
-                "url": "https://drive.google.com/file/d/1PL-VVRYEoAOwCbs8u5zJVvG59V582iAc/view?usp=drivesdk"
-              }
-            })
+            }),
           }}
         />
       </head>
       <body className="antialiased">
-        <SmoothScroll>
-          <CustomCursor />
-          {children}
-        </SmoothScroll>
+        <MotionProvider>
+          <SmoothScroll>{children}</SmoothScroll>
+        </MotionProvider>
       </body>
     </html>
   )
