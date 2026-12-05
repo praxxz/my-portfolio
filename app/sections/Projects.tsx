@@ -79,7 +79,7 @@ const softwareProjects = [
     title: 'TripMate',
     tag: 'AI Travel & Rentals',
     desc: 'AI-based travel booking platform for verified vehicle rentals with smart route suggestions (React, Node.js, MongoDB).',
-    link: 'https://tripmate-ride-hub.lovable.app/',
+    link: 'https://trip-mate-blue.vercel.app/',
   },
   {
     id: '05 / FRONTEND APP',
