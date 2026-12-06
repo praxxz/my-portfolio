@@ -55,18 +55,25 @@ export const metadata: Metadata = {
     'SentinelX',
     'ScreamNet',
   ],
-  authors: [{ name: 'Prathamesh Tikone', url: 'https://prathameshtikone.me' }],
+  authors: [{ name: 'Prathamesh Tikone', url: 'https://www.prathameshtikone.me' }],
   creator: 'Prathamesh Tikone',
   publisher: 'Prathamesh Tikone',
-  metadataBase: new URL('https://prathameshtikone.me'),
+  metadataBase: new URL('https://www.prathameshtikone.me'),
   alternates: {
-    canonical: '/',
+    canonical: 'https://www.prathameshtikone.me/',
+  },
+  icons: {
+    icon: [
+      { url: '/icon.png', sizes: '96x96', type: 'image/png' },
+      { url: '/icon.svg', type: 'image/svg+xml' },
+    ],
+    apple: [{ url: '/icon.png', sizes: '96x96', type: 'image/png' }],
   },
   openGraph: {
     title: 'Prathamesh Tikone — Automation, Robotics & Embedded Systems Engineer',
     description:
       'Official portfolio of Prathamesh Tikone — Embedded & IoT systems, Industrial Automation, Robotics, and Full-Stack Engineering. Ranked 28th at India Automation Games 2026.',
-    url: 'https://prathameshtikone.me',
+    url: 'https://www.prathameshtikone.me',
     siteName: 'Prathamesh Tikone',
     images: [
       {
@@ -118,19 +125,20 @@ export default function RootLayout({
               '@graph': [
                 {
                   '@type': 'WebSite',
-                  '@id': 'https://prathameshtikone.me/#website',
-                  url: 'https://prathameshtikone.me',
+                  '@id': 'https://www.prathameshtikone.me/#website',
+                  url: 'https://www.prathameshtikone.me/',
                   name: 'Prathamesh Tikone',
+                  alternateName: 'Prathamesh Tikone Portfolio',
                   description: 'Official portfolio of Prathamesh Tikone — Automation, Robotics & Embedded Systems Engineer.',
-                  publisher: { '@id': 'https://prathameshtikone.me/#person' },
+                  publisher: { '@id': 'https://www.prathameshtikone.me/#person' },
                 },
                 {
                   '@type': 'Person',
-                  '@id': 'https://prathameshtikone.me/#person',
+                  '@id': 'https://www.prathameshtikone.me/#person',
                   name: 'Prathamesh Tikone',
                   alternateName: ['Prathamesh', 'praxxz'],
-                  url: 'https://prathameshtikone.me',
-                  image: 'https://prathameshtikone.me/images/photo.jpg',
+                  url: 'https://www.prathameshtikone.me/',
+                  image: 'https://www.prathameshtikone.me/images/photo.jpg',
                   jobTitle: 'Industrial Automation, Robotics & Embedded Systems Engineer',
                   affiliation: {
                     '@type': 'CollegeOrUniversity',

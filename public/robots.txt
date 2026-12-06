@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://prathameshtikone.me/sitemap.xml
+Sitemap: https://www.prathameshtikone.me/sitemap.xml
